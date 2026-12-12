@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 534" width="1180" height="534" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer GFlowNet and trajectory balance</title>
+  <desc id="desc">The masked policy builds a molecular graph. A certified backward count and a structure-aware reward enter the successful trajectory loss.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52728e"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#142940}
+      .eyebrow{font-size:13px;font-weight:bold;letter-spacing:2px;fill:#087b78}
+      .title{font-size:31px;font-weight:bold}.sub{font-size:17px;fill:#4c6279}
+      .label{font-size:14px;font-weight:bold;letter-spacing:1px;fill:#40627e}
+      .name{font-size:19px;font-weight:bold}.body{font-size:15px;fill:#38516b}
+      .math{font-size:20px;font-family:Georgia,serif}.small{font-size:14px;fill:#486078}
+      .edge{fill:none;stroke:#52728e;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1180" height="534" fill="#ffffff"/>
+  <text class="eyebrow" x="44" y="37">02 / STRUCTURE-AWARE GFLOWNET</text>
+  <text class="title" x="44" y="78">Build legal graphs and account for every route</text>
+  <text class="sub" x="45" y="107">An ordered construction policy learns from graph rewards without mistaking histories for identities.</text>
+  <path d="M44 126 H1136" stroke="#d9e2eb"/>
+
+  <rect x="44" y="161" width="239" height="160" rx="14" fill="#eaf3fb" stroke="#bfdaef"/>
+  <text class="label" x="61" y="187">STATE AND MASK</text>
+  <text class="name" x="61" y="215">Protected scaffold</text>
+  <text class="body" x="61" y="244">Append(block, port) / Close</text>
+  <text class="body" x="61" y="266">Typed exits and reachability</text>
+  <text class="small" x="61" y="299">Ordered history, legal mask [B, A]</text>
+
+  <rect x="329" y="161" width="232" height="160" rx="14" fill="#edf8f6" stroke="#c6e3df"/>
+  <text class="label" x="346" y="187">FORWARD POLICY</text>
+  <text class="name" x="346" y="215">Masked transformer</text>
+  <text class="body" x="346" y="244">Root and block/port tokens</text>
+  <text class="body" x="346" y="266">Indexed action logits [B, A]</text>
+  <text class="math" x="346" y="301">log P<tspan baseline-shift="sub" font-size="13">F</tspan>(τ)</text>
+
+  <rect x="605" y="161" width="230" height="160" rx="14" fill="#f6f8fb" stroke="#d6e1ea"/>
+  <text class="label" x="622" y="187">TERMINAL</text>
+  <text class="name" x="622" y="215">Audited ring closure</text>
+  <text class="body" x="622" y="244">Check cycle, core and stereo</text>
+  <text class="body" x="622" y="266">Canonical isomeric identity</text>
+  <text class="math" x="622" y="301">Graph G</text>
+
+  <rect x="880" y="161" width="256" height="160" rx="14" fill="#f1edfb" stroke="#ddd3f6"/>
+  <text class="label" x="897" y="187">TRAINING</text>
+  <text class="name" x="897" y="215">Trajectory balance</text>
+  <text class="math" x="897" y="252" style="font-size:18px">Δ = log Z + log P<tspan baseline-shift="sub" font-size="12">F</tspan></text>
+  <text class="math" x="897" y="277" style="font-size:18px">+ log k − log R</text>
+  <text class="small" x="897" y="301">Plus attempted-path failure term</text>
+
+  <path class="edge" d="M283 237 H325"/><path class="edge" d="M561 237 H601"/>
+  <path class="edge" d="M835 237 H876"/>
+  <path class="edge" d="M720 321 V355 H449 V374"/>
+  <path class="edge" d="M720 321 V374"/>
+
+  <rect x="329" y="378" width="232" height="110" rx="12" fill="#edf8f6" stroke="#c6e3df"/>
+  <text class="label" x="346" y="404">EXACT BACKWARD COUNT</text>
+  <text class="body" x="346" y="431">Enumerate and replay histories</text>
+  <text class="math" x="346" y="466">P<tspan baseline-shift="sub" font-size="13">B</tspan>(close) = 1 / k(G)</text>
+  <rect x="605" y="378" width="230" height="110" rx="12" fill="#fff6e8" stroke="#eed9ae"/>
+  <text class="label" x="622" y="404">TERMINAL REWARD</text>
+  <text class="body" x="622" y="431">Chemical × structural factor</text>
+  <text class="math" x="622" y="466">0.10 + 0.90 n<tspan baseline-shift="sub" font-size="13">pass</tspan> / m</text>
+  <path class="edge" d="M561 481 H580 V504 H1018 V325"/>
+  <path d="M835 447 H856 V504" fill="none" stroke="#52728e" stroke-width="2"/>
+</svg>

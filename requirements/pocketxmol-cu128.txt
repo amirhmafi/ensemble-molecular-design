@@ -1,0 +1,21 @@
+# Install in a separate Python 3.12 Linux x86-64 environment.
+# The external PocketXMol checkout and model files are not installed by this list.
+torch @ https://download.pytorch.org/whl/cu128/torch-2.7.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl
+torch-cluster @ https://data.pyg.org/whl/torch-2.7.0%2Bcu128/torch_cluster-1.6.3%2Bpt27cu128-cp312-cp312-linux_x86_64.whl
+torch-scatter @ https://data.pyg.org/whl/torch-2.7.0%2Bcu128/torch_scatter-2.1.2%2Bpt27cu128-cp312-cp312-linux_x86_64.whl
+torch-geometric==2.6.1
+rdkit==2024.9.6
+numpy==1.26.4
+scipy==1.13.1
+biopython==1.83
+easydict==1.13
+lmdb==1.7.5
+networkx==3.3
+openbabel-wheel==3.1.1.23
+pandas==2.2.3
+peptidebuilder==1.1.0
+pytorch-lightning==2.5.5
+pyyaml==6.0.2
+tensorboard==2.20.0
+torchmetrics==1.4.2
+tqdm==4.67.1

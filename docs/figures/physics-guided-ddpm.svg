@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 534" width="1180" height="534" role="img" aria-labelledby="title desc">
+  <title id="title">Physics-guided coordinate DDPM reverse sampling</title>
+  <desc id="desc">A fixed-graph denoiser predicts noise and clean Cartesian coordinates. Optional steric and bond-strain gradients or iterative correction modify the reverse mean while retaining its innovation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52728e"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#142940}
+      .eyebrow{font-size:13px;font-weight:bold;letter-spacing:2px;fill:#087b78}
+      .title{font-size:31px;font-weight:bold}.sub{font-size:17px;fill:#4c6279}
+      .label{font-size:14px;font-weight:bold;letter-spacing:1px;fill:#40627e}
+      .name{font-size:20px;font-weight:bold}.body{font-size:16px;fill:#38516b}
+      .math{font-size:22px;font-family:Georgia,serif}.small{font-size:14px;fill:#486078}
+      .edge{fill:none;stroke:#52728e;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1180" height="534" fill="#ffffff"/>
+  <text class="eyebrow" x="44" y="37">03 / COORDINATE DIFFUSION</text>
+  <text class="title" x="44" y="78">Guide the reverse step without changing the graph</text>
+  <text class="sub" x="45" y="107">The posterior noise stays native; physics interventions act on the predicted mean.</text>
+  <path d="M44 126 H1136" stroke="#d9e2eb"/>
+
+  <rect x="44" y="160" width="215" height="143" rx="14" fill="#eaf3fb" stroke="#bfdaef"/>
+  <text class="label" x="61" y="187">MODEL INPUT</text>
+  <text class="name" x="61" y="214">Noisy coordinates</text>
+  <text class="math" x="61" y="251">x<tspan baseline-shift="sub" font-size="15">t</tspan> [B, L, 3]</text>
+  <text class="small" x="61" y="280">Fixed graph + pocket [B, P, 3]</text>
+
+  <rect x="305" y="160" width="219" height="143" rx="14" fill="#edf8f6" stroke="#c6e3df"/>
+  <text class="label" x="322" y="187">LEARNED ESTIMATE</text>
+  <text class="name" x="322" y="214">Equivariant denoiser</text>
+  <text class="math" x="322" y="251">ε<tspan baseline-shift="sub" font-size="15">θ</tspan> [B, L, 3]</text>
+  <text class="small" x="322" y="280">Scalar messages, vector readout</text>
+
+  <rect x="569" y="160" width="228" height="143" rx="14" fill="#f1edfb" stroke="#ddd3f6"/>
+  <text class="label" x="586" y="187">CARTESIAN ESTIMATE</text>
+  <text class="name" x="586" y="214">Predict clean pose</text>
+  <text class="math" x="586" y="251">x̂₀ = (xₜ − σₜ εθ) / aₜ</text>
+  <text class="small" x="586" y="280">Use a shared receptor frame</text>
+
+  <rect x="846" y="160" width="290" height="143" rx="14" fill="#f6f8fb" stroke="#d6e1ea"/>
+  <text class="label" x="863" y="187">ANCESTRAL UPDATE</text>
+  <text class="name" x="863" y="214">Sample the posterior</text>
+  <text class="math" x="863" y="251">Aₜ x̂₀ + Bₜ xₜ + √β̃ₜ z</text>
+  <text class="small" x="863" y="280">Retain the innovation; mask padding</text>
+  <path class="edge" d="M259 231 H301"/><path class="edge" d="M524 231 H565"/><path class="edge" d="M797 231 H842"/>
+
+  <text class="label" x="44" y="363">OPTIONAL</text>
+  <text class="body" x="44" y="390">Choose one</text>
+  <text class="body" x="44" y="414">late-step intervention</text>
+  <path class="edge" d="M681 303 V333 H401 V350"/>
+  <path class="edge" d="M681 303 V350"/>
+  <rect x="224" y="354" width="361" height="125" rx="12" fill="#fff6e8" stroke="#eed9ae"/>
+  <text class="name" x="242" y="385">Differentiable energy guidance</text>
+  <text class="body" x="242" y="413">Steric overlap + harmonic strain on x̂₀</text>
+  <text class="body" x="242" y="438">Backpropagate to xₜ; cap the mean shift</text>
+  <text class="math" x="242" y="465">ε′ = εθ − s λ σₜ ∇ₓₜ(−E)</text>
+  <rect x="609" y="354" width="359" height="125" rx="12" fill="#edf8f6" stroke="#c6e3df"/>
+  <text class="name" x="627" y="385">Iterative bond correction</text>
+  <text class="body" x="627" y="413">Sum opposite endpoint corrections</text>
+  <text class="body" x="627" y="438">Substitute corrected x̂₀; conserve centroid</text>
+  <text class="small" x="627" y="465">Approximate; not an exact constraint solver</text>
+  <path class="edge" d="M968 415 H1052 V307" stroke-dasharray="5 4"/>
+  <path class="edge" d="M585 470 H597 V496 H1100 V307" stroke-dasharray="5 4"/>
+</svg>

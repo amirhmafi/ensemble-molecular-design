@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 534" width="1180" height="534" role="img" aria-labelledby="title desc">
+  <title id="title">Receptor-ensemble consensus diffusion</title>
+  <desc id="desc">Frozen PocketXMol evaluates one shared ligand state in K aligned pockets. Mean atom logits, half-edge logits, and positions drive a single native update.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52728e"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#142940}
+      .eyebrow{font-size:13px;font-weight:bold;letter-spacing:2px;fill:#087b78}
+      .title{font-size:31px;font-weight:bold}.sub{font-size:17px;fill:#4c6279}
+      .label{font-size:14px;font-weight:bold;letter-spacing:1.1px;fill:#40627e}
+      .name{font-size:20px;font-weight:bold}.body{font-size:16px;fill:#38516b}
+      .math{font-size:22px;font-family:Georgia,serif}.small{font-size:14px;fill:#486078}
+      .edge{fill:none;stroke:#52728e;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1180" height="534" fill="#ffffff"/>
+  <text class="eyebrow" x="44" y="37">01 / ENSEMBLE DIFFUSION</text>
+  <text class="title" x="44" y="78">A shared ligand state, evaluated in several pockets</text>
+  <text class="sub" x="45" y="107">Aggregate predictions before the native update, not structures after sampling.</text>
+  <path d="M44 126 H1136" stroke="#d9e2eb"/>
+
+  <rect x="44" y="161" width="220" height="236" rx="15" fill="#eaf3fb" stroke="#bfdaef"/>
+  <text class="label" x="62" y="189">SHARED INPUT</text>
+  <text class="name" x="62" y="218">Noisy ligand</text>
+  <text class="math" x="62" y="255">S<tspan baseline-shift="sub" font-size="15">t</tspan> = (a, b, X)</text>
+  <text class="body" x="62" y="290">atoms [N]</text>
+  <text class="body" x="62" y="317">half-edges [E]</text>
+  <text class="body" x="62" y="344">positions [N, 3]</text>
+  <text class="small" x="62" y="377">Same masks and atom order</text>
+
+  <path class="edge" d="M264 281 H291 V197 H319"/>
+  <path class="edge" d="M264 281 H319"/>
+  <path class="edge" d="M264 281 H291 V361 H319"/>
+  <g stroke="#c6e3df" fill="#edf8f6">
+    <rect x="323" y="161" width="229" height="72" rx="12"/>
+    <rect x="323" y="245" width="229" height="72" rx="12"/>
+    <rect x="323" y="325" width="229" height="72" rx="12"/>
+  </g>
+  <text class="name" x="340" y="189">Frozen denoiser · R₁</text>
+  <text class="small" x="340" y="212">pocket [P, 3], local edges</text>
+  <text class="name" x="340" y="273">Frozen denoiser · R₂</text>
+  <text class="small" x="340" y="296">same weights, different pocket</text>
+  <text class="name" x="340" y="353">Frozen denoiser · Rₖ</text>
+  <text class="small" x="340" y="376">K aligned receptor slots</text>
+  <path class="edge" d="M552 197 H605"/>
+  <path class="edge" d="M552 281 H605"/>
+  <path class="edge" d="M552 361 H605"/>
+
+  <rect x="609" y="161" width="256" height="236" rx="15" fill="#f1edfb" stroke="#ddd3f6"/>
+  <text class="label" x="628" y="189">PREDICTION MEAN</text>
+  <text class="math" x="628" y="229">Ȳ = (Σ<tspan baseline-shift="sub" font-size="15">k</tspan> Y<tspan baseline-shift="sub" font-size="15">k</tspan>) / K</text>
+  <text class="body" x="628" y="271">atom logits [N, Cₐ]</text>
+  <text class="body" x="628" y="306">bond logits [E, Cᵦ]</text>
+  <text class="body" x="628" y="341">positions [N, 3]</text>
+  <text class="small" x="628" y="377">Separate arithmetic reductions</text>
+  <path class="edge" d="M865 281 H915"/>
+
+  <rect x="919" y="161" width="217" height="236" rx="15" fill="#f6f8fb" stroke="#d6e1ea"/>
+  <text class="label" x="937" y="189">NATIVE SAMPLER</text>
+  <text class="name" x="937" y="218">One update</text>
+  <text class="math" x="937" y="259">S<tspan baseline-shift="sub" font-size="15">t−1</tspan></text>
+  <text class="body" x="937" y="296">Apply native update</text>
+  <text class="body" x="937" y="324">and guard fixed entries</text>
+  <text class="small" x="937" y="377">Then repeat at the next step</text>
+
+  <rect x="44" y="429" width="1092" height="64" rx="12" fill="#f5f8fb"/>
+  <text class="name" x="62" y="457">T updates · KT batch forwards</text>
+  <text class="body" x="62" y="480">Same-receptor replay tests parity; heterogeneous pockets test the shared-state reduction.</text>
+</svg>

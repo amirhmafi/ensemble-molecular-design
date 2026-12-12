@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 534" width="1180" height="534" role="img" aria-labelledby="title desc">
+  <title id="title">Integrated graph-to-pose design and structural QC</title>
+  <desc id="desc">A trained graph policy proposes canonical identities, pose generators keep graph identity fixed, and quality control preserves failures and counts each feasible identity once.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52728e"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#142940}
+      .eyebrow{font-size:13px;font-weight:bold;letter-spacing:2px;fill:#087b78}
+      .title{font-size:31px;font-weight:bold}.sub{font-size:17px;fill:#4c6279}
+      .label{font-size:14px;font-weight:bold;letter-spacing:1px;fill:#40627e}
+      .name{font-size:19px;font-weight:bold}.body{font-size:15px;fill:#38516b}
+      .math{font-size:21px;font-family:Georgia,serif}.small{font-size:14px;fill:#486078}
+      .edge{fill:none;stroke:#52728e;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1180" height="534" fill="#ffffff"/>
+  <text class="eyebrow" x="44" y="37">04 / GRAPH-TO-POSE GENERATION</text>
+  <text class="title" x="44" y="78">Propose chemistry, generate a pose, then verify</text>
+  <text class="sub" x="45" y="107">Graph and pose models are separate; distinct identities and attempted poses are different counts.</text>
+  <path d="M44 126 H1136" stroke="#d9e2eb"/>
+
+  <rect x="44" y="161" width="231" height="170" rx="14" fill="#eaf3fb" stroke="#bfdaef"/>
+  <text class="label" x="61" y="187">GRAPH POLICY</text>
+  <text class="name" x="61" y="216">Sample a closed graph</text>
+  <text class="body" x="61" y="246">Isomeric identity and scaffold</text>
+  <text class="body" x="61" y="271">Canonical atom map [L]</text>
+  <text class="small" x="61" y="306">Keep failed construction rows</text>
+
+  <rect x="319" y="161" width="236" height="170" rx="14" fill="#edf8f6" stroke="#c6e3df"/>
+  <text class="label" x="336" y="187">POSE BACKEND</text>
+  <text class="name" x="336" y="216">Move coordinates only</text>
+  <text class="body" x="336" y="246">Coordinate DDPM or</text>
+  <text class="body" x="336" y="271">fixed-graph PocketXMol docking</text>
+  <text class="small" x="336" y="306">Return [L, 3] in canonical order</text>
+
+  <rect x="599" y="161" width="248" height="170" rx="14" fill="#f1edfb" stroke="#ddd3f6"/>
+  <text class="label" x="616" y="187">GEOMETRIC QUALITY</text>
+  <text class="name" x="616" y="216">QC in the receptor frame</text>
+  <text class="body" x="616" y="246">Bond geometry, stereo, clashes</text>
+  <text class="body" x="616" y="271">Core deviation and crop contact</text>
+  <text class="small" x="616" y="306">Store pass or failure reason</text>
+
+  <rect x="892" y="161" width="244" height="170" rx="14" fill="#f6f8fb" stroke="#d6e1ea"/>
+  <text class="label" x="909" y="187">EVALUATION</text>
+  <text class="name" x="909" y="216">Distinct feasible graphs</text>
+  <text class="body" x="909" y="246">One identity if any trial passes</text>
+  <text class="body" x="909" y="271">Raw attempts retain repeats</text>
+  <text class="small" x="909" y="306">Not an affinity or novelty result</text>
+  <path class="edge" d="M275 246 H315"/><path class="edge" d="M555 246 H595"/><path class="edge" d="M847 246 H888"/>
+
+  <rect x="44" y="380" width="461" height="110" rx="13" fill="#f5f8fb" stroke="#d6e1ea"/>
+  <text class="label" x="63" y="407">EXTERNAL INPUTS</text>
+  <text class="name" x="63" y="434">Aligned receptors + mapped scaffold</text>
+  <text class="body" x="63" y="462">Matching pocket IDs; fixed anchors in Å.</text>
+  <path class="edge" d="M437 380 V335"/>
+
+  <rect x="554" y="380" width="582" height="110" rx="13" fill="#fff6e8" stroke="#eed9ae"/>
+  <text class="label" x="573" y="407">SEPARATE TRAINING PATH</text>
+  <text class="name" x="573" y="434">Conventional structure-aware reward</text>
+  <text class="body" x="573" y="462">Refined conformers + QC inform trajectory balance without learned docking.</text>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "assets": {
+    "8C7Y.pdb": {
+      "url": "https://files.rcsb.org/download/8C7Y.pdb",
+      "hash_kind": "file",
+      "sha256": "ffd3df45ee525332bd71a39ed6c9211be148f59b7d9d733e973b6fb9ed332149"
+    },
+    "8C7X.pdb": {
+      "url": "https://files.rcsb.org/download/8C7X.pdb",
+      "hash_kind": "file",
+      "sha256": "2cb32e1bb58e8397f710ef8f80f3880d3b9b926db7cd0d2a967c8d88aadda3dd"
+    },
+    "8C7Y-TXV.sdf": {
+      "url": "https://models.rcsb.org/v1/8c7y/ligand?auth_asym_id=A&auth_seq_id=819&encoding=sdf",
+      "hash_kind": "sdf_ctab",
+      "sha256": "7c6df59ff65c2d2ff83446eb11d9fea54cf40135b74f7e22ccc105dfa2c067e4"
+    }
+  },
+  "reference_accession": "8C7Y",
+  "other_accession": "8C7X",
+  "chain": "A",
+  "reference_ligand": "TXV A 819",
+  "max_alignment_rmsd_angstrom": 2.0,
+  "min_fit_ca_atoms": 100,
+  "crop_ligand_contact_angstrom": 7.0,
+  "min_pocket_atoms": 64,
+  "min_member_rmsd_angstrom": 0.05,
+  "native_preprocessed_coord_tolerance_angstrom": 0.002,
+  "native_radius_angstrom": 40.0,
+  "draws_per_generation_arm": 2,
+  "generation_seed": 2024,
+  "docking_seed": 2703,
+  "steps": 100,
+  "repeat_logits_tolerance": 0.000008,
+  "repeat_coordinate_tolerance_angstrom": 0.00001
+}

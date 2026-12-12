@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software and the upstream methods and assets you use; see
+  THIRD_PARTY_NOTICES.md. Acknowledgments: AI-assisted development using GitHub
+  Copilot, Claude and ChatGPT.
+title: "Ensemble Molecular Design"
+type: software
+version: "0.1.0.dev0"
+authors:
+  - family-names: "Mafi"
+    given-names: "Amirhossein"
+abstract: "Research implementations for ensemble-conditioned molecular diffusion, structure-aware macrocycle GFlowNets, and fixed-graph pose evaluation."
+keywords:
+  - molecular generation
+  - structure-based design
+  - generative flow networks
+  - diffusion
+references:
+  - type: article
+    title: "Unified modeling of 3D molecular generation via atomic interactions with PocketXMol"
+    authors:
+      - name: "PocketXMol authors"
+    journal: "Cell"
+    year: 2026
+    doi: "10.1016/j.cell.2026.01.003"
+  - type: data
+    title: "Data and model weights of PocketXMol"
+    authors:
+      - family-names: "Peng"
+        given-names: "Xingang"
+    doi: "10.5281/zenodo.17801271"
+  - type: conference-paper
+    title: "Trajectory balance: Improved credit assignment in GFlowNets"
+    authors:
+      - name: "Trajectory balance authors"
+    year: 2022
+    url: "https://arxiv.org/abs/2201.13259"
+  - type: conference-paper
+    title: "Denoising Diffusion Probabilistic Models"
+    authors:
+      - family-names: "Ho"
+        given-names: "Jonathan"
+      - family-names: "Jain"
+        given-names: "Ajay"
+      - family-names: "Abbeel"
+        given-names: "Pieter"
+    year: 2020
+    url: "https://arxiv.org/abs/2006.11239"

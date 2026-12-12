@@ -1,0 +1,49 @@
+{
+  "seed": {
+    "scaffold": 213,
+    "policy_initialization": 41,
+    "policy_training": 771,
+    "training_structure": 183,
+    "structure_training_bank": 315,
+    "ddpm_initialization": 73,
+    "ddpm_training": 107,
+    "independent_policy": 991,
+    "independent_structure": 717,
+    "pose": 411
+  },
+  "graph": {
+    "mapped_reference_smiles": "[CH2:1]1[CH2:2][CH2:3][CH2:4][CH2:5]CCCCCCC1",
+    "exits": [1, 5],
+    "window": [10, 17],
+    "max_blocks": 2,
+    "blocks": {
+      "alkyl-5": "[*:1]CCCCC[*:2]",
+      "alkyl-7": "[*:1]CCCCCCC[*:2]",
+      "ether": "[*:1]CCOCC[*:2]",
+      "amine": "[*:1]CCNCCC[*:2]",
+      "fluoroether": "[*:1]CC[C@H](F)OCC[*:2]"
+    }
+  },
+  "budget": {
+    "policy_updates": 3,
+    "successes_per_update": 8,
+    "raw_cap_per_update": 48,
+    "structure_attempts": 4,
+    "training_pair_graph_pool": 24,
+    "pair_graph_limit": 6,
+    "independent_raw_proposals": 16,
+    "pose_graph_limit": 4
+  },
+  "ddpm": {
+    "diffusion_steps": 12,
+    "beta_start": 0.01,
+    "beta_end": 0.18,
+    "cartesian_scale_angstrom": 4.0,
+    "updates": 32,
+    "learning_rate": 0.001,
+    "guidance_strength": 2.0,
+    "guidance_cap_angstrom": 0.05,
+    "late_steps": 4,
+    "bond_corrections": 20
+  }
+}
